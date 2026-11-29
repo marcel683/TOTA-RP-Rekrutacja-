@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOTA RP | Rekrutacja</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050b16;
+    color: white;
+}
+
+header {
+    height: 85px;
+    background: rgba(3, 9, 20, 0.97);
+    border-bottom: 1px solid #123b70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #078cff;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+nav a {
+    color: #b8c5d8;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #078cff;
+}
+
+.login {
+    background: linear-gradient(120deg, #078cff, #073cc9);
+    padding: 14px 23px;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 20px #006aff44;
+}
+
+.hero {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 45%, #103d80 0%, transparent 42%),
+        linear-gradient(110deg, #030814 15%, #081a38 60%, #030916);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    right: 5%;
+    top: -10%;
+    border: 1px solid #087bff33;
+    border-radius: 50%;
+    box-shadow: 0 0 100px #006aff22;
+}
+
+.hero-content {
+    position: relative;
+    max-width: 700px;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 105px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -5px;
+    margin-bottom: 5px;
+}
+
+.hero h1 span {
+    color: #078cff;
+}
+
+.subtitle {
+    color: #a9c5e8;
+    font-weight: bold;
+    letter-spacing: 8px;
+    font-size: 15px;
+    margin-bottom: 38px;
+}
+
+.hero h2 {
+    font-size: clamp(26px, 4vw, 39px);
+    margin-bottom: 15px;
+}
+
+.hero h2 span {
+    color: #078cff;
+}
+
+.description {
+    color: #b8c5d8;
+    font-size: 19px;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    background: linear-gradient(110deg, #078cff, #063bc9);
+    padding: 19px 32px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 13px;
+    font-size: 17px;
+    box-shadow: 0 0 25px #007bff55;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #007bff99;
+}
+
+.features {
+    padding: 45px 7%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    background: #050b16;
+}
+
+.feature {
+    background: linear-gradient(145deg, #0b1729, #070e1b);
+    border: 1px solid #1b2d47;
+    border-radius: 17px;
+    padding: 30px 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    border-color: #078cff;
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 43px;
+    color: #078cff;
+}
+
+.feature h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: #aab9cc;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.form-section {
+    padding: 80px 20px;
+    background: linear-gradient(180deg, #071225, #050b16);
+}
+
+.form-container {
+    max-width: 720px;
+    margin: auto;
+    background: #0a1629;
+    border: 1px solid #1b3c65;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #006aff12;
+}
+
+.form-container h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.form-container > p {
+    color: #aab9cc;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 9px;
+    background: #050e1d;
+    border: 1px solid #233b5b;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #078cff;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    background: linear-gradient(110deg, #078cff, #073cc9);
+    cursor: pointer;
+}
+
+.notice {
+    color: #8294aa;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+footer {
+    border-top: 1px solid #17365e;
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #9aacc4;
+    background: #030814;
+    gap: 20px;
+}
+
+footer strong {
+    color: white;
+    font-size: 25px;
+}
+
+footer strong span {
+    color: #078cff;
+}
+
+@media(max-width: 850px) {
+    header {
+        padding: 18px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        font-size: 13px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 70px 6%;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(max-width: 480px) {
+    .login {
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+
+    .form-container {
+        padding: 25px 18px;
+    }
+
+    .subtitle {
+        letter-spacing: 4px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TOTA <span>RP</span></div>
+
+    <nav>
+        <a href="#">⌂ Strona główna</a>
+        <a href="#formularz">▤ Formularz</a>
+        <a href="#serwer">ⓘ O serwerze</a>
+        <a href="#discord">Discord</a>
+    </nav>
+
+    <a class="login" href="login.html">♙ Zaloguj się</a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>TOTA <span>RP</span></h1>
+        <div class="subtitle">SYSTEM REKRUTACYJNY</div>
+
+        <h2>Dołącz do naszej <span>administracji!</span></h2>
+
+        <p class="description">
+            Pomóż nam tworzyć jeszcze lepszy serwer
+            i zadbaj o porządek na naszym roleplay'u!
+        </p>
+
+        <a href="#formularz" class="main-button">
+            ➤ &nbsp; Wypełnij formularz &nbsp; ❯
+        </a>
+    </div>
+</section>
+
+<section class="features" id="serwer">
+
+    <div class="feature">
+        <div class="feature-icon">♟</div>
+        <div>
+            <h3>Dołącz do zespołu</h3>
+            <p>Zostań częścią naszej administracji i rozwijaj serwer razem z nami!</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🛡</div>
+        <div>
+            <h3>Dbaj o porządek</h3>
+            <p>Pomagaj utrzymywać wysoki poziom RP i przyjazną atmosferę.</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">☆</div>
+        <div>
+            <h3>Rozwijaj serwer</h3>
+            <p>Wspólnie tworzymy miejsce, do którego chce się wracać.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="form-section" id="formularz">
+    <div class="form-container">
+
+        <h2>Formularz rekrutacyjny</h2>
+        <p>Wypełnij poniższe dane, aby rozpocząć rekrutację do TOTA RP.</p>
+
+        <form onsubmit="event.preventDefault(); alert('Formularz jest obecnie demonstracyjny. Wysyłanie podań uruchomimy po podłączeniu bazy danych.');">
+
+            <div class="form-group">
+                <label>1. Jak masz na imię?</label>
+                <input type="text" placeholder="Wpisz swoje imię..." required>
+            </div>
+
+            <div class="form-group">
+                <label>2. Ile masz lat?</label>
+                <input type="number" placeholder="Wpisz swój wiek..." required>
+            </div>
+
+            <div class="form-group">
+                <label>3. Jaki jest Twój nick Discord?</label>
+                <input type="text" placeholder="Wpisz swój nick..." required>
+            </div>
+
+            <div class="form-group">
+                <label>4. Dlaczego chcesz dołączyć do administracji?</label>
+                <textarea placeholder="Napisz swoją odpowiedź..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>5. Czy posiadasz doświadczenie w administracji?</label>
+                <textarea placeholder="Opisz swoje doświadczenie..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">
+                WYŚLIJ PODANIE
+            </button>
+
+            <p class="notice">
+                Pamiętaj, aby dokładnie sprawdzić swoje odpowiedzi.
+            </p>
+
+        </form>
+    </div>
+</section>
+
+<footer id="discord">
+    <strong>TOTA <span>RP</span></strong>
+    <p>TOTA RP – Więcej niż serwer. To społeczność.</p>
+    <p>© 2026 TOTA RP. Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+</body>
+</html>

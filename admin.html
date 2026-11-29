@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOTA RP | Panel Administratora</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050b16;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #081426;
+    border-right: 1px solid #193657;
+    padding: 30px 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.logo span {
+    color: #078cff;
+}
+
+.sidebar small {
+    color: #7186a3;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.menu {
+    margin-top: 45px;
+}
+
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: #aab9cc;
+    padding: 16px;
+    border-radius: 9px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.menu a.active,
+.menu a:hover {
+    color: white;
+    background: #10366a;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 15px;
+}
+
+.topbar p {
+    color: #8da3c0;
+    margin-top: 8px;
+}
+
+.admin {
+    background: #10233e;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: #55adff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    background: #0a1629;
+    border: 1px solid #1b3555;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.stat p {
+    color: #91a8c5;
+    margin-bottom: 15px;
+}
+
+.stat h2 {
+    font-size: 35px;
+    color: #078cff;
+}
+
+.panel {
+    background: #0a1629;
+    border: 1px solid #1b3555;
+    padding: 27px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #8196b1;
+}
+
+.empty strong {
+    display: block;
+    color: white;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.action {
+    display: inline-block;
+    background: #086ee0;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.action:hover {
+    background: #078cff;
+}
+
+.question {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    border-bottom: 1px solid #1b3555;
+    padding: 16px 0;
+}
+
+.question input {
+    flex: 1;
+    min-width: 0;
+    background: #050e1d;
+    border: 1px solid #294464;
+    padding: 12px;
+    color: white;
+    border-radius: 8px;
+}
+
+.delete {
+    background: #8e2638;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#questionList {
+    margin-top: 15px;
+}
+
+.note {
+    color: #8294aa;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .menu {
+        margin-top: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">TOTA <span>RP</span></div>
+    <small>PANEL ADMINISTRACYJNY</small>
+
+    <div class="menu">
+        <a href="#dashboard" class="active">▦ Dashboard</a>
+        <a href="#podania">▤ Podania</a>
+        <a href="#pytania">⚙ Edytor pytań</a>
+        <a href="index.html">⌂ Strona główna</a>
+        <a href="login.html">⇦ Logowanie</a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <div class="topbar" id="dashboard">
+        <div>
+            <h1>Panel administratora</h1>
+            <p>Zarządzaj rekrutacją TOTA RP.</p>
+        </div>
+
+        <div class="admin">♙ Administrator</div>
+    </div>
+
+    <section class="stats">
+        <div class="stat">
+            <p>Wszystkie podania</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Oczekujące</p>
+            <h2>0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Rozpatrzone</p>
+            <h2>0</h2>
+        </div>
+    </section>
+
+    <section class="panel" id="podania">
+        <h2>▤ Ostatnie podania</h2>
+
+        <div class="empty">
+            <strong>Brak otrzymanych podań</strong>
+            Gdy kandydaci zaczną wysyłać formularze,
+            zobaczysz je tutaj.
+        </div>
+    </section>
+
+    <section class="panel" id="pytania">
+        <h2>⚙ Edytor pytań</h2>
+
+        <p style="color:#91a8c5">
+            Tutaj będziesz mógł zarządzać pytaniami
+            w formularzu rekrutacyjnym.
+        </p>
+
+        <div id="questionList">
+            <div class="question">
+                <input value="Jak masz na imię?" aria-label="Pytanie 1">
+                <button class="delete" onclick="this.parentElement.remove()">Usuń</button>
+            </div>
+
+            <div class="question">
+                <input value="Ile masz lat?" aria-label="Pytanie 2">
+                <button class="delete" onclick="this.parentElement.remove()">Usuń</button>
+            </div>
+
+            <div class="question">
+                <input value="Jaki jest Twój nick Discord?" aria-label="Pytanie 3">
+                <button class="delete" onclick="this.parentElement.remove()">Usuń</button>
+            </div>
+        </div>
+
+        <button class="action" onclick="addQuestion()">
+            + Dodaj pytanie
+        </button>
+
+        <p class="note">
+            To na razie demonstracyjny edytor. Zapis pytań
+            do bazy danych podłączymy w kolejnym etapie.
+        </p>
+    </section>
+
+</main>
+
+<script>
+function addQuestion() {
+    const list = document.getElementById("questionList");
+
+    const row = document.createElement("div");
+    row.className = "question";
+
+    const input = document.createElement("input");
+    input.placeholder = "Wpisz nowe pytanie...";
+
+    const button = document.createElement("button");
+    button.className = "delete";
+    button.textContent = "Usuń";
+    button.onclick = function() {
+        row.remove();
+    };
+
+    row.appendChild(input);
+    row.appendChild(button);
+
+    list.appendChild(row);
+}
+</script>
+
+</body>
+</html>

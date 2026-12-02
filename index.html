@@ -1,70 +1,14 @@
 <!doctype html>
-<html lang="pl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07101f">
-<title>TOTA RP — Rekrutacja</title>
-<style>
-:root{color-scheme:dark;--bg:#050a14;--panel:#0b1729;--line:#1c3554;--blue:#168cff;--muted:#9aadc6;--white:#f4f8ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#102b50 0,transparent 42%),var(--bg);color:var(--white);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#050b16eF;backdrop-filter:blur(14px);border-bottom:1px solid #1b3555}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-weight:950;font-size:25px;letter-spacing:1px;font-style:italic}.brand span,.accent{color:var(--blue)}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.adminlink{padding:10px 14px;border-radius:10px;color:#c3d2e6;font-weight:650}nav a:hover,nav a.active{background:#102b4b;color:white}.adminlink{border:1px solid #28609a;color:#8dc8ff}
-.hero{padding:100px 0 85px;min-height:450px;display:flex;align-items:center}.eyebrow{color:#7ebfff;letter-spacing:4px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(54px,9vw,100px);line-height:.98;letter-spacing:-5px;margin:18px 0}.hero p{max-width:620px;color:#b5c5da;font-size:19px}.btn{display:inline-flex;margin-top:22px;padding:14px 22px;border-radius:11px;background:linear-gradient(110deg,#168cff,#1747c7);font-weight:800;box-shadow:0 12px 35px #087cff35}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 55px}.stat,.card{background:linear-gradient(145deg,#0d1b30,#081221);border:1px solid var(--line);border-radius:18px;padding:24px}.stat b{display:block;font-size:25px}.stat span,.muted{color:var(--muted)}
-section.content{padding:35px 0 75px;scroll-margin-top:90px}.sectionhead{margin-bottom:24px}.sectionhead small{color:#7ebfff;letter-spacing:3px;font-weight:800}.sectionhead h2{font-size:clamp(28px,4vw,42px);margin:7px 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
-.requirements{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.requirement{padding:17px;border:1px solid var(--line);border-radius:13px;background:#0a1627}.requirement strong{color:#dcecff}
-form{display:grid;gap:15px;max-width:720px}.field label{display:block;font-weight:700;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid #294463;border-radius:10px;background:#050e1b;color:white;font:inherit}.field textarea{min-height:110px;resize:vertical}.notice{padding:14px 16px;border:1px solid #725b2d;background:#241d10;color:#e8d5a4;border-radius:12px;font-size:14px}.disabled{opacity:.55;cursor:not-allowed;border:0}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);margin-top:30px}
-@media(max-width:760px){.nav{padding:14px 0;align-items:flex-start;flex-direction:column}.stats,.grid{grid-template-columns:1fr}.requirements{grid-template-columns:1fr}.hero{padding:75px 0}.hero h1{letter-spacing:-3px}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-<a class="brand" href="#start">TOTA <span>RP</span></a>
-<nav aria-label="Nawigacja"><a href="#wymagania">Wymagania</a><a href="#rekrutacja">Rekrutacja</a><a href="#wyniki">Wyniki</a></nav>
-<a class="adminlink" href="admin.html">Panel komisji ↗</a>
-</div></header>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050912"><meta name="description" content="Dołącz do administracji TOTA RP. Sprawdź wymagania, wypełnij podanie i rozwijaj z nami społeczność roleplay."><title>TOTA RP | Rekrutacja do administracji</title><link rel="stylesheet" href="style.css"></head>
+<body class="page-home">
+<header class="nav"><a class="brand" href="index.html"><span class="logo">T</span><span>TOTA <b>RP</b><small>REKRUTACJA ADMINISTRACJI</small></span></a><nav><a href="wymagania.html">Wymagania</a><a href="rekrutacja.html">Rekrutacja</a><a href="wyniki.html">Wyniki</a></nav><a class="admin-link" href="admin.html">Panel komisji ↗</a></header>
 <main>
-<section class="hero wrap" id="start"><div>
-<div class="eyebrow">TOTA ROLEPLAY • SYSTEM REKRUTACYJNY</div>
-<h1>TOTA <span class="accent">RP</span></h1>
-<p>Dołącz do zespołu, który dba o porządek, dobrą atmosferę i najwyższy poziom rozgrywki. Sprawdź wymagania i poznaj proces rekrutacji do administracji.</p>
-<a class="btn" href="#rekrutacja">Poznaj rekrutację&nbsp; →</a>
-</div></section>
-<div class="wrap stats">
-<div class="stat"><b>01 <span class="accent">/</span> Wymagania</b><span>Sprawdź, kogo szukamy</span></div>
-<div class="stat"><b>02 <span class="accent">/</span> Podanie</b><span>Przygotuj się do zgłoszenia</span></div>
-<div class="stat"><b>03 <span class="accent">/</span> Wyniki</b><span>Śledź komunikaty komisji</span></div>
-</div>
-<section class="content wrap" id="wymagania">
-<div class="sectionhead"><small>01 — ZANIM WYŚLESZ PODANIE</small><h2>Wymagania rekrutacyjne</h2><p class="muted">Przed zgłoszeniem upewnij się, że spełniasz podstawowe kryteria.</p></div>
-<div class="requirements">
-<div class="requirement">✦ <strong>Kultura osobista</strong><br><span class="muted">Uprzejmość, cierpliwość i szacunek wobec społeczności.</span></div>
-<div class="requirement">✦ <strong>Aktywność</strong><br><span class="muted">Regularna obecność i gotowość do pomocy graczom.</span></div>
-<div class="requirement">✦ <strong>Znajomość serwera</strong><br><span class="muted">Znajomość regulaminu, zasad RP i obowiązujących procedur.</span></div>
-<div class="requirement">✦ <strong>Odpowiedzialność</strong><br><span class="muted">Umiejętność spokojnego rozwiązywania konfliktów i podejmowania decyzji.</span></div>
-</div>
-</section>
-<section class="content wrap" id="rekrutacja">
-<div class="sectionhead"><small>02 — DOŁĄCZ DO EKIPY</small><h2>Rekrutacja do administracji</h2><p class="muted">Przygotuj informacje o sobie i swoim doświadczeniu. Formularz zostanie uruchomiony po skonfigurowaniu bezpiecznego zapisu podań.</p></div>
-<div class="card">
-<div class="notice">Ważne: strona jest już przygotowana do publikacji, ale wspólna wysyłka i przechowywanie podań nie są jeszcze podłączone. Nie wpisuj tutaj danych — formularz nie wysyła ich do komisji.</div>
-<form onsubmit="event.preventDefault()">
-<div class="field"><label for="nick">Nick Discord</label><input id="nick" placeholder="np. twoj_nick" disabled></div>
-<div class="field"><label for="age">Wiek</label><input id="age" type="number" placeholder="Wiek" disabled></div>
-<div class="field"><label for="about">Dlaczego chcesz dołączyć do administracji?</label><textarea id="about" placeholder="Twoja odpowiedź..." disabled></textarea></div>
-<button class="btn disabled" type="button" disabled>Wysyłanie podań — wkrótce</button>
-</form>
-</div>
-</section>
-<section class="content wrap" id="wyniki">
-<div class="sectionhead"><small>03 — KOMUNIKATY KOMISJI</small><h2>Ostatnie wyniki</h2><p class="muted">Tutaj będą publikowane oficjalne informacje o zakończonych etapach rekrutacji.</p></div>
-<div class="card"><h3>Brak opublikowanych wyników</h3><p>Gdy komisja doda pierwsze wyniki, pojawią się one w tej sekcji.</p></div>
-</section>
-</main>
-<footer><div class="wrap"><strong>TOTA <span class="accent">RP</span></strong><div>System rekrutacyjny • © 2026 TOTA RP</div></div></footer>
-</body></html>
+<section class="hero hero-home"><div class="hero-copy"><div class="tag"><i></i> REKRUTACJA DO ADMINISTRACJI</div><p class="eyebrow">NIE JESTEŚ TYLKO GRACZEM. MOŻESZ TWORZYĆ TO MIEJSCE.</p><h1>Twoje miasto.<br><em>Twoja historia.</em></h1><p class="hero-lead">Każda wyjątkowa społeczność zaczyna się od ludzi, którym naprawdę zależy. TOTA RP szuka osób gotowych wspierać graczy, dbać o porządek i budować klimat, który zostaje w pamięci na długo.</p><div class="hero-actions"><a class="btn" href="rekrutacja.html">Dołącz do administracji <b>→</b></a><a class="text-link" href="wymagania.html">Sprawdź wymagania ↗</a></div><div class="hero-proof"><span><b>01</b> Poznaj zasady</span><span><b>02</b> Wyślij podanie</span><span><b>03</b> Czekaj na decyzję</span></div></div><div class="hero-photo"><div class="photo-label"><span class="live-dot"></span> TOTA RP <small>ROLEPLAY • COMMUNITY • EXPERIENCE</small></div><div class="photo-caption"><span>THE CITY IS YOURS</span><strong>Miasto żyje dzięki ludziom.</strong><p>Dołóż swoją cegiełkę do jego historii.</p></div><div class="photo-index">LOS SANTOS / 01</div></div></section>
+<section class="ticker"><div>ODPOWIEDZIALNOŚĆ <b>✦</b> ZAANGAŻOWANIE <b>✦</b> SZACUNEK <b>✦</b> WSPÓŁPRACA <b>✦</b> ROLEPLAY <b>✦</b> ODPOWIEDZIALNOŚĆ <b>✦</b> ZAANGAŻOWANIE <b>✦; SZACUNEK</div></section>
+<section class="section manifesto"><div class="section-kicker">01 / NASZA FILOZOFIA</div><div class="heading"><div><small>WIĘCEJ NIŻ FUNKCJA NA SERWERZE</small><h2>Nie szukamy idealnych.<br><em>Szukamy zaangażowanych.</em></h2></div><p>Administracja to nie tylko ranga i uprawnienia. To przede wszystkim zaufanie, cierpliwość i gotowość do pomocy. Chcemy stworzyć zespół, który potrafi działać razem — zarówno wtedy, gdy wszystko idzie zgodnie z planem, jak i wtedy, gdy trzeba znaleźć rozwiązanie trudnej sytuacji.</p></div><div class="manifesto-bottom"><span class="big-quote">“</span><p>Najlepszy klimat tworzą ludzie. Dołącz do ekipy, która chce dawać graczom powód, by wracać do TOTA RP.</p><span class="quote-sign">TOTA RP <small>TEAM RECRUITMENT</small></span></div></section>
+<section class="section"><div class="section-kicker">02 / CO JEST DLA NAS WAŻNE</div><div class="heading"><div><small>FUNDAMENT DOBREJ EKIPY</small><h2>Wartości, które<br>tworzą nasz zespół.</h2></div><p>Nie oczekujemy, że będziesz znać odpowiedź na każde pytanie. Liczy się sposób, w jaki podchodzisz do ludzi, obowiązków i wspólnego celu.</p></div><div class="feature-grid"><article class="feature-card"><span>01 — SPOŁECZNOŚĆ</span><div class="feature-icon">◈</div><h3>Szacunek do graczy</h3><p>Każdy zasługuje na spokojną rozmowę i uczciwe podejście. Słuchaj, pomagaj i nie oceniaj pochopnie.</p></article><article class="feature-card"><span>02 — ODPOWIEDZIALNOŚĆ</span><div class="feature-icon">⌁</div><h3>Rozsądne decyzje</h3><p>Uprawnienia oznaczają odpowiedzialność. Działaj zgodnie z zasadami, zachowuj opanowanie i bierz odpowiedzialność za swoje decyzje.</p></article><article class="feature-card"><span>03 — WSPÓŁPRACA</span><div class="feature-icon">✧</div><h3>Jedna drużyna</h3><p>Wspieraj pozostałych członków zespołu, przekazuj ważne informacje i szukaj rozwiązań zamiast konfliktów.</p></article><article class="feature-card"><span>04 — AKTYWNOŚĆ</span><div class="feature-icon">◷</div><h3>Obecność i chęci</h3><p>Ważna jest regularna aktywność na miarę swoich możliwości oraz informowanie zespołu, gdy potrzebujesz przerwy.</p></article><article class="feature-card"><span>05 — KULTURA</span><div class="feature-icon">◇</div><h3>Kultura osobista</h3><p>Komunikuj się jasno i uprzejmie. Nawet w stresującej sytuacji zachowuj profesjonalne podejście.</p></article><article class="feature-card"><span>06 — ROZWÓJ</span><div class="feature-icon">↗</div><h3>Otwartość na naukę</h3><p>Każdy kiedyś zaczynał. Przyjmuj wskazówki, wyciągaj wnioski i rozwijaj swoje umiejętności razem z ekipą.</p></article></div></section>
+<section class="showcase"><div class="showcase-image"></div><div class="showcase-copy"><div class="section-kicker">03 / TWOJA ROLA</div><small>ZA KULISAMI DOBREJ ROZGRYWKI</small><h2>Dbaj o porządek.<br><em>Twórz dobre wspomnienia.</em></h2><p>Jako członek administracji możesz pomagać nowym osobom odnaleźć się na serwerze, odpowiadać na pytania, reagować na zgłoszenia i wspierać rozwój całej społeczności. Każda dobrze przeprowadzona rozmowa i każda rozwiązana sprawa mają znaczenie.</p><a class="text-link" href="wymagania.html">Zobacz, kogo szukamy ↗</a></div></section>
+<section class="section process-section"><div class="section-kicker">04 / JAK WYGLĄDA NABÓR</div><div class="heading"><div><small>PROSTO I PRZEJRZYŚCIE</small><h2>Trzy kroki do<br>rozpoczęcia przygody.</h2></div><p>Chcemy, aby każdy kandydat wiedział, co zrobić i czego może się spodziewać. Przeczytaj informacje, przygotuj odpowiedzi i śledź komunikaty komisji.</p></div><div class="timeline"><article><span>01</span><div><h3>Przygotuj się</h3><p>Zapoznaj się z wymaganiami oraz zasadami. Upewnij się, że możesz poświęcić czas na obowiązki i współpracę z zespołem.</p></div></article><article><span>02</span><div><h3>Wypełnij podanie</h3><p>Odpowiedz na pytania starannie i zgodnie z prawdą. Nie musisz pisać elaboratów — liczą się konkretne, przemyślane odpowiedzi.</p></div></article><article><span>03</span><div><h3>Sprawdź wyniki</h3><p>Komisja zapozna się ze zgłoszeniem. Informacje o decyzjach i dalszych etapach będą publikowane w zakładce z wynikami.</p></div></article></div></section>
+<section class="quote-banner"><div class="quote-overlay"><small>DOŁĄCZ DO HISTORII TOTA RP</small><h2>To nie kolejna ranga.<br><em>To szansa, by mieć wpływ.</em></h2><p>Jeśli chcesz pomagać, rozwijać się i współtworzyć społeczność — czekamy na Twoje zgłoszenie.</p><a class="btn" href="rekrutacja.html">Wypełnij podanie <b>→</b></a></div></section>
+<section class="section faq-section"><div class="section-kicker">05 / DOBRZE WIEDZIEĆ</div><div class="heading"><div><small>NAJCZĘSTSZE PYTANIA</small><h2>Masz wątpliwości?<br><em>Zacznij tutaj.</em></h2></div><p>Przed wysłaniem podania warto pamiętać o kilku prostych sprawach. Dzięki temu cały proces będzie łatwiejszy dla Ciebie i komisji.</p></div><div class="faq-list"><article><b>01</b><div><h3>Czy muszę mieć duże doświadczenie?</h3><p>Doświadczenie może być pomocne, ale równie ważne są chęci do nauki, odpowiedzialność i dobre podejście do innych.</p></div></article><article><b>02</b><div><h3>Jak długo trwa rozpatrywanie podania?</h3><p>Czas rozpatrywania może zależeć od liczby zgłoszeń i dostępności komisji. Śledź komunikaty na stronie i serwerze.</p></div></article><article><b>03</b><div><h3>Co zrobić, jeśli popełnię błąd w podaniu?</h3><p>Przed wysłaniem sprawdź odpowiedzi. Jeśli zauważysz problem już po wysłaniu, skontaktuj się z administracją odpowiednim kanałem.</p></div></article><article><b>04</b><div><h3>Gdzie sprawdzę decyzję komisji?</h3><p>Oficjalne komunikaty będą publikowane w zakładce „Wyniki”. Warto zaglądać tam regularnie.</p></div></article></div></section>
+</main><footer><span>© TOTA RP — REKRUTACJA ADMINISTRACJI</span><span>TWÓRZMY MIEJSCE, DO KTÓREGO CHCE SIĘ WRACAĆ.</span><a href="admin.html">PANEL KOMISJI ↗</a></footer></body></html>

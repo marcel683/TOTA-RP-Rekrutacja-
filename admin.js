@@ -115,6 +115,54 @@ $("saveResults").onclick = () => {
 };
 
 async function drawApps() {
+  const list = $("applicationList");
+
+  list.textContent = "Pobieranie podań...";
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    list.textContent = "Brak zalogowanego administratora. Zaloguj się ponownie.";
+    console.error("Błąd użytkownika:", userError);
+    return;
+  }
+
+  const { data, error } = await window.supabaseClient
+    .from("podania")
+    .select("id, imie, odpowiedzi, status, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <h3>Błąd pobierania podań</h3>
+        <p>${esc(error.message)}</p>
+        <p>Kod błędu: ${esc(error.code || "brak")}</p>
+        <p>ID zalogowanego użytkownika:</p>
+        <small>${esc(userData.user.id)}</small>
+      </div>
+    `;
+    console.error("Błąd Supabase:", error);
+    return;
+  }
+
+  applications = data || [];
+
+  if (applications.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <h3>Nie znaleziono podań</h3>
+        <p>Połączenie z Supabase działa, ale tabela nie zwróciła żadnych rekordów.</p>
+        <p>ID zalogowanego użytkownika:</p>
+        <small>${esc(userData.user.id)}</small>
+      </div>
+    `;
+    return;
+  }
+
+  renderApps();
+}
   const { data, error } = await window.supabaseClient
     .from("podania")
     .select("id, imie, odpowiedzi, status, created_at")

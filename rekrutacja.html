@@ -4,4 +4,10 @@
 <section class="subpage-content"><div class="editorial-note"><span class="section-kicker">02 / FORMULARZ ZGŁOSZENIOWY</span><h2>Opowiedz nam trochę<br><em>o sobie.</em></h2><p>Nie szukamy odpowiedzi, które brzmią idealnie. Chcemy poznać Twoje podejście, motywację i sposób myślenia. Pisz szczerze, konkretnie i własnymi słowami — to najlepszy sposób, aby komisja mogła Cię poznać.</p></div>
 <div class="form-intro"><span>✦</span><div><b>Wskazówka przed wysłaniem</b><p>Znajdź spokojną chwilę, przeczytaj każde pytanie i sprawdź odpowiedzi przed wysłaniem zgłoszenia. Pola oznaczone jako wymagane muszą zostać uzupełnione.</p></div></div>
 <form id="apply" class="form"><div class="field"><label>Twój nick na Discordzie</label><input name="discord" required placeholder="np. @nick"></div><div id="questions"></div><label class="check"><input type="checkbox" required> Potwierdzam, że moje odpowiedzi są prawdziwe.</label><button class="btn" type="submit">Wyślij podanie <b>→</b></button><p id="applyMessage" class="message"></p></form><p class="privacy-note">Uwaga: ta wersja zapisuje zgłoszenia tylko w pamięci tej przeglądarki. Nie są one automatycznie widoczne na innych urządzeniach.</p></section></main>
-<footer><span>© TOTA RP</span><span>REKRUTACJA ADMINISTRACJI</span></footer><script src="app.js"></script></body></html>
+<footer><span>© TOTA RP</span><span>REKRUTACJA ADMINISTRACJI</span></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.supabaseClient = window.supabase.createClient(
+  "https://mylizwnhcjrxzfiwcleo.supabase.co",
+  "sb_publishable_cFGUIxe__rLky_dmxEASMg_9g18VRoD"
+);
+</script><script src="app.js"></script></body></html>

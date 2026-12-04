@@ -6,4 +6,10 @@
 <div id="questions" class="panel" hidden><h2>Edytuj pytania</h2><p>Wpisz każde pytanie w osobnym wierszu.</p><textarea id="questionText"></textarea><button class="btn" id="saveQuestions">Zapisz pytania</button></div>
 <div id="requirements" class="panel" hidden><h2>Edytuj wymagania</h2><p>Wpisz każde wymaganie w osobnym wierszu.</p><textarea id="requirementText"></textarea><button class="btn" id="saveRequirements">Zapisz wymagania</button></div>
 <div id="results" class="panel" hidden><h2>Opublikuj wyniki</h2><p>Ten komunikat będzie widoczny w zakładce „Wyniki”.</p><textarea id="resultText" placeholder="Ostatnie wyniki rekrutacji..."></textarea><button class="btn" id="saveResults">Opublikuj wyniki</button></div>
-</section></main><footer><span>© TOTA RP</span><span>PANEL KOMISJI</span></footer><script src="admin.js"></script></body></html>
+</section></main><footer><span>© TOTA RP</span><span>PANEL KOMISJI</span></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.supabaseClient = window.supabase.createClient(
+  "https://mylizwnhcjrxzfiwcleo.supabase.co",
+  "sb_publishable_cFGUIxe__rLky_dmxEASMg_9g18VRoD"
+);
+</script><script src="admin.js"></script></body></html>

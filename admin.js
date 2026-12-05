@@ -1,4 +1,4 @@
-const dq = [
+onst dq = [
   "Przedstaw się i napisz kilka słów o sobie.",
   "Ile masz lat i ile czasu dziennie możesz poświęcić na serwer?",
   "Dlaczego chcesz dołączyć do administracji TOTA RP?",
@@ -42,7 +42,7 @@ function showError(message) {
 }
 
 function normalizeStatus(status) {
-  const value = String(status || "Nowe").toLowerCase();
+  const value = String(status || "Nowe").trim().toLowerCase();
 
   if (value === "zdane") return "Zdane";
   if (value === "niezdane") return "Niezdane";
@@ -287,7 +287,7 @@ function renderApps() {
           if (error) throw error;
 
           if (!data || data.length === 0) {
-            throw new Error("Nie zmieniono żadnego rekordu.");
+            throw new Error("Nie zmieniono żadnego rekordu. Sprawdź uprawnienia RLS w Supabase.");
           }
 
           oldApp.status = newStatus;
@@ -324,7 +324,7 @@ function renderApps() {
           if (error) throw error;
 
           if (!data || data.length === 0) {
-            throw new Error("Nie usunięto żadnego rekordu.");
+            throw new Error("Nie usunięto żadnego rekordu. Sprawdź uprawnienia RLS w Supabase.");
           }
 
           applications = applications.filter(

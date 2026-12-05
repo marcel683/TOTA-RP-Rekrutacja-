@@ -115,14 +115,16 @@ $("saveResults").onclick = () => {
 };
 
 async function drawApps() {
+  const list = $("applicationList");
+  list.textContent = "Pobieranie podań...";
+
   const { data, error } = await window.supabaseClient
     .from("podania")
     .select("id, imie, odpowiedzi, status, created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
-    $("applicationList").textContent =
-      "Nie udało się pobrać podań. Sprawdź uprawnienia administratora.";
+    list.textContent = "Nie udało się pobrać podań.";
     console.error(error);
     return;
   }
@@ -138,7 +140,8 @@ function renderApps() {
   const filter = $("statusFilter").value || "Wszystkie";
 
   const shown = applications.filter(x => {
-    const answers = Array.isArray(x.odpowiedzi) ? x.odpowiedzi : [];
+    const answers = Array.isArray(x.odpowiedzi)
+      ? x.odpowiedzi : [];
 
     const hay = [
       x.imie,
@@ -147,10 +150,12 @@ function renderApps() {
     ].join(" ").toLowerCase();
 
     return (!search || hay.includes(search)) &&
-      (filter === "Wszystkie" || (x.status || "Nowe") === filter);
+      (filter === "Wszystkie" ||
+       (x.status || "Nowe") === filter);
   });
 
-  $("count").textContent = `${shown.length} / ${applications.length}`;
+  $("count").textContent =
+    `${shown.length} / ${applications.length}`;
 
   $("applicationList").innerHTML = shown.length
     ? shown.map(x => {
@@ -164,75 +169,137 @@ function renderApps() {
         const status = x.status || "Nowe";
 
         return `
-          <article class="application">
-            <div class="application-title">
+          <details class="application">
+            <summary style="
+              list-style:none;
+              cursor:pointer;
+              display:flex;
+              align-items:center;
+              justify-content:space-between;
+              gap:12px;
+              padding:12px;
+            ">
               <div>
-                <h3>${esc(x.imie)}</h3>
+                <h3>${esc(x.imie || "Bez imienia")}</h3>
                 <small>${esc(date)}</small>
               </div>
-              <span class="application-status">
-                ${esc(status)}
-              </span>
-            </div>
 
-            ${answers.map(y => `
-              <div class="answer-item">
-                <b>${esc(y.question)}</b>
-                <p>${esc(y.answer)}</p>
+              <span style="
+                font-size:25px;
+                padding:5px 12px;
+                cursor:pointer;
+              ">˅</span>
+            </summary>
+
+            <div class="application-content">
+              ${answers.map(y => `
+                <div class="answer-item">
+                  <b>${esc(y.question)}</b>
+                  <p>${esc(y.answer)}</p>
+                </div>
+              `).join("")}
+
+              <div class="application-actions">
+                <label>Status
+                  <select data-id="${esc(x.id)}">
+                    <option value="Nowe"
+                      ${status === "Nowe" ? "selected" : ""}>
+                      Nowe
+                    </option>
+                    <option value="Zdane"
+                      ${status === "Zdane" ? "selected" : ""}>
+                      Zdane
+                    </option>
+                    <option value="Niezdane"
+                      ${status === "Niezdane" ? "selected" : ""}>
+                      Niezdane
+                    </option>
+                  </select>
+                </label>
+
+                <button type="button" data-del="${esc(x.id)}">
+                  Usuń podanie
+                </button>
               </div>
-            `).join("")}
-
-            <div class="application-actions">
-              <label>Status
-                <select data-id="${x.id}">
-                  <option ${status === "Nowe" ? "selected" : ""}>Nowe</option>
-                  <option ${status === "Zdane" ? "selected" : ""}>Zdane</option>
-                  <option ${status === "Niezdane" ? "selected" : ""}>Niezdane</option>
-                </select>
-              </label>
-              <button data-del="${x.id}">Usuń podanie</button>
             </div>
-          </article>
+          </details>
         `;
       }).join("")
     : applications.length
       ? '<p class="empty-state">Brak pasujących podań.</p>'
       : '<p class="empty-state">Nie ma jeszcze podań.</p>';
 
-  $("applicationList").querySelectorAll("select[data-id]")
+  $("applicationList")
+    .querySelectorAll("select[data-id]")
     .forEach(select => {
       select.onchange = async () => {
-        const { error } = await window.supabaseClient
-          .from("podania")
-          .update({ status: select.value })
-          .eq("id", select.dataset.id);
+        select.disabled = true;
 
-        if (error) {
-          alert("Nie udało się zmienić statusu.");
+        try {
+          const { data, error } = await window.supabaseClient
+            .from("podania")
+            .update({ status: select.value })
+            .eq("id", select.dataset.id)
+            .select("id");
+
+          if (error) throw error;
+
+          if (!data || data.length === 0) {
+            throw new Error("Nie zmieniono żadnego rekordu. Sprawdź uprawnienia UPDATE.");
+          }
+
+          const app = applications.find(
+            x => String(x.id) === select.dataset.id
+          );
+
+          if (app) app.status = select.value;
+
+          alert("Status został zapisany.");
+          renderApps();
+
+        } catch (error) {
+          console.error("Błąd zmiany statusu:", error);
+          alert("Nie udało się zmienić statusu: " + error.message);
           await drawApps();
-          return;
         }
-
-        await drawApps();
       };
     });
 
-  $("applicationList").querySelectorAll("[data-del]")
+  $("applicationList")
+    .querySelectorAll("button[data-del]")
     .forEach(button => {
       button.onclick = async () => {
-        if (!confirm("Czy na pewno usunąć podanie?")) return;
-
-        const { error } = await window.supabaseClient
-          .from("podania")
-          .delete()
-          .eq("id", button.dataset.del);
-
-        if (error) {
-          alert("Nie udało się usunąć podania.");
+        if (!confirm("Czy na pewno chcesz usunąć to podanie?")) {
           return;
         }
 
-        await drawApps();
+        button.disabled = true;
+
+        try {
+          const { data, error } = await window.supabaseClient
+            .from("podania")
+            .delete()
+            .eq("id", button.dataset.del)
+            .select("id");
+
+          if (error) throw error;
+
+          if (!data || data.length === 0) {
+            throw new Error("Nie usunięto żadnego rekordu. Sprawdź uprawnienia DELETE.");
+          }
+
+          applications = applications.filter(
+            x => String(x.id) !== button.dataset.del
+          );
+
+          alert("Podanie zostało usunięte.");
+          renderApps();
+
+        } catch (error) {
+          console.error("Błąd usuwania:", error);
+          alert("Nie udało się usunąć podania: " + error.message);
+          await drawApps();
+        }
       };
     });
 }
@@ -246,7 +313,8 @@ async function init() {
     return;
   }
 
-  const { data, error } = await window.supabaseClient.auth.getSession();
+  const { data, error } =
+    await window.supabaseClient.auth.getSession();
 
   if (error) {
     showError("Nie udało się sprawdzić sesji.");

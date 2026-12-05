@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
       message.textContent = "Podanie wysłano! Dziękujemy za zgłoszenie.";
     } catch (error) {
       console.error(error);
-      message.textContent = "Nie udało się wysłać podania. Spróbuj ponownie.";
+      message.textContent = "BŁĄD: " + (error.message || String(error));
     } finally {
       button.disabled = false;
     }

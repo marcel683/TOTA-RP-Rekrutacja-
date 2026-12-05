@@ -162,22 +162,7 @@ async function drawApps() {
   }
 
   renderApps();
-}
-  const { data, error } = await window.supabaseClient
-    .from("podania")
-    .select("id, imie, odpowiedzi, status, created_at")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    $("applicationList").textContent =
-      "Nie udało się pobrać podań. Sprawdź uprawnienia administratora.";
-    console.error(error);
-    return;
-  }
-
-  applications = data || [];
-  renderApps();
-}
+ }
 
 function renderApps() {
   const search = ($("applicationSearch").value || "")

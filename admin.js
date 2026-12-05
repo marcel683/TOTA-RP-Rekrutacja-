@@ -41,6 +41,37 @@ function showError(message) {
   $("loginMessage").textContent = message;
 }
 
+function normalizeStatus(status) {
+  const value = String(status || "Nowe").toLowerCase();
+
+  if (value === "zdane") return "Zdane";
+  if (value === "niezdane") return "Niezdane";
+  return "Nowe";
+}
+
+function statusBadge(status) {
+  const value = normalizeStatus(status);
+
+  const styles = {
+    Nowe: "background:#f59e0b;color:#171717;",
+    Zdane: "background:#16a34a;color:white;",
+    Niezdane: "background:#dc2626;color:white;"
+  };
+
+  return `
+    <span style="
+      display:inline-block;
+      padding:7px 12px;
+      border-radius:20px;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.5px;
+      white-space:nowrap;
+      ${styles[value]}
+    ">${value.toUpperCase()}</span>
+  `;
+}
+
 $("loginForm").onsubmit = async e => {
   e.preventDefault();
 
@@ -151,7 +182,7 @@ function renderApps() {
 
     return (!search || hay.includes(search)) &&
       (filter === "Wszystkie" ||
-       (x.status || "Nowe") === filter);
+       normalizeStatus(x.status) === filter);
   });
 
   $("count").textContent =
@@ -166,7 +197,7 @@ function renderApps() {
           ? new Date(x.created_at).toLocaleString("pl-PL")
           : "Brak daty";
 
-        const status = x.status || "Nowe";
+        const status = normalizeStatus(x.status);
 
         return `
           <details class="application">
@@ -179,16 +210,19 @@ function renderApps() {
               gap:12px;
               padding:12px;
             ">
-              <div>
+              <div style="min-width:0;">
                 <h3>${esc(x.imie || "Bez imienia")}</h3>
                 <small>${esc(date)}</small>
               </div>
 
-              <span style="
-                font-size:25px;
-                padding:5px 12px;
-                cursor:pointer;
-              ">˅</span>
+              <div style="
+                display:flex;
+                align-items:center;
+                gap:12px;
+              ">
+                ${statusBadge(status)}
+                <span style="font-size:22px;">⌄</span>
+              </div>
             </summary>
 
             <div class="application-content">
@@ -233,33 +267,38 @@ function renderApps() {
     .querySelectorAll("select[data-id]")
     .forEach(select => {
       select.onchange = async () => {
+        const newStatus = select.value;
+        const oldApp = applications.find(
+          x => String(x.id) === select.dataset.id
+        );
+
+        if (!oldApp) return;
+
+        const oldStatus = normalizeStatus(oldApp.status);
         select.disabled = true;
 
         try {
           const { data, error } = await window.supabaseClient
             .from("podania")
-            .update({ status: select.value })
+            .update({ status: newStatus })
             .eq("id", select.dataset.id)
             .select("id");
 
           if (error) throw error;
 
           if (!data || data.length === 0) {
-            throw new Error("Nie zmieniono żadnego rekordu. Sprawdź uprawnienia UPDATE.");
+            throw new Error("Nie zmieniono żadnego rekordu.");
           }
 
-          const app = applications.find(
-            x => String(x.id) === select.dataset.id
-          );
+          oldApp.status = newStatus;
 
-          if (app) app.status = select.value;
-
-          alert("Status został zapisany.");
           renderApps();
+          alert("Status został zapisany.");
 
         } catch (error) {
           console.error("Błąd zmiany statusu:", error);
           alert("Nie udało się zmienić statusu: " + error.message);
+          oldApp.status = oldStatus;
           await drawApps();
         }
       };
@@ -285,15 +324,15 @@ function renderApps() {
           if (error) throw error;
 
           if (!data || data.length === 0) {
-            throw new Error("Nie usunięto żadnego rekordu. Sprawdź uprawnienia DELETE.");
+            throw new Error("Nie usunięto żadnego rekordu.");
           }
 
           applications = applications.filter(
             x => String(x.id) !== button.dataset.del
           );
 
-          alert("Podanie zostało usunięte.");
           renderApps();
+          alert("Podanie zostało usunięte.");
 
         } catch (error) {
           console.error("Błąd usuwania:", error);
